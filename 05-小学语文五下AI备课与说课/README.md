@@ -2,7 +2,7 @@
 
 > 全部采用 **CC BY-NC-SA 4.0** 协议开源。所有教案均围绕“文本细读 → 四步主线重构 → 适切 AI 赋能（重比较、重循证、守住语文味）”编写，欢迎一线语文老师直接取用、Fork 改成适合自己班级的版本。
 >
-> 💡 配套的 **10 页可复用说课竞赛 PPT 模板** 已随 GitHub Release `v1.0.0` 提供打包下载。
+> 💡 配套的 **10 页可复用说课竞赛 PPT 模板** 已随 GitHub Release [v1.1.0](https://github.com/zhixinhao0-stack/mmgo-open-education/releases/tag/v1.1.0) 提供打包下载。
 
 ## 一、五年级下册整册 23 课 AI 赋能教学设计
 
