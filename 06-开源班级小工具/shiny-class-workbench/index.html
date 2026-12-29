@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>闪光班工作台 · 交付版</title>
+<style>
+  :root{
+    --red:#d9432f; --gold:#e0a93b; --gold-soft:#fdf3da; --blue-dark:#1f4e79;
+    --blue:#3498db; --green:#2ecc71; --ink:#1f2937; --muted:#6b7280; --line:#e6e8eb;
+    --radius:14px; --bg:#fffdf8; --panel:#ffffff;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px;}
+  h1{font-size:34px;line-height:1.2;margin:6px 0 12px;}
+  h2{font-size:24px;margin:0 0 6px;}
+  h3{font-size:18px;margin:18px 0 8px;}
+  p{margin:10px 0;}
+  .eyebrow{color:var(--red);font-weight:900;letter-spacing:2px;font-size:13px;}
+
+  /* 顶部状态条 */
+  .statusbar{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+    padding:10px 18px;background:rgba(255,253,248,.97);border-bottom:1px solid var(--line);}
+  .statusbar .brand{font-weight:900;color:var(--red);margin-right:2px;}
+  .path{cursor:pointer;border:none;background:#f3f4f6;color:var(--muted);font-family:inherit;font-size:13px;
+    padding:5px 12px;border-radius:999px;max-width:360px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .path.ok{color:#0f7a3d;background:#e9f8ef;}
+  .statusbar .spacer{flex:1;}
+  .btn{cursor:pointer;border:none;border-radius:10px;padding:9px 15px;font-size:14px;font-weight:900;font-family:inherit;}
+  .btn.primary{background:var(--red);color:#fff;}
+  .btn.secondary{background:#fff;color:var(--blue-dark);border:1.5px solid var(--blue);}
+  .btn.ghost{background:#f3f4f6;color:var(--ink);}
+  .btn.danger{background:#fff;color:#b42318;border:1.5px solid #f0b4ab;}
+  .btn:disabled{opacity:.45;cursor:not-allowed;}
+
+  /* 首屏引导（仅首次/未连接时出现） */
+  .gate{margin:40px auto;max-width:620px;border:2px dashed var(--gold);border-radius:var(--radius);
+    background:linear-gradient(135deg,#fff8e8,#fffdf8);padding:30px;text-align:center;}
+  .gate h2{margin-top:0;}
+  .warn{background:#fff4ec;border:1px solid #f3d3bd;color:#8a3b16;border-radius:10px;padding:12px 16px;margin:14px 0;font-size:14px;}
+
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;}
+  .card{background:linear-gradient(135deg,#fffdf8,#fff8e8);border:1px solid #efd596;border-radius:var(--radius);padding:22px;margin:18px 0;}
+  .hint{font-size:14px;color:var(--muted);}
+  label{display:block;margin:8px 0;}
+  label span{display:block;font-weight:700;margin-bottom:4px;font-size:14px;}
+
+  .weekbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px;}
+  .weekpill{background:var(--red);color:#fff;font-weight:900;padding:6px 16px;border-radius:999px;font-size:16px;}
+
+  .group-pool{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0;}
+  .chip{padding:13px 8px;text-align:center;border:1px solid var(--line);border-radius:10px;background:#fafbff;cursor:pointer;font-weight:700;user-select:none;transition:.15s;}
+  .chip:hover{border-color:var(--blue);transform:translateY(-1px);}
+  .chip.picked{background:var(--gold-soft);border-color:var(--gold);color:#7a3d0b;}
+  .chip.picked::after{content:" ✓";color:var(--green);}
+  #groupPool.locked{pointer-events:none;opacity:.85;}
+  .slotline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--muted);}
+  .slotline b{color:var(--blue-dark);}
+
+  .wheel-zone{display:grid;grid-template-columns:240px 1fr;gap:26px;align-items:center;}
+  .wheel-wrap{position:relative;width:230px;height:230px;margin:0 auto;}
+  .pointer{position:absolute;left:50%;top:-4px;transform:translateX(-50%);width:0;height:0;
+    border-left:17px solid transparent;border-right:17px solid transparent;border-top:36px solid var(--red);z-index:2;}
+  #wheel{width:100%;height:100%;border-radius:50%;box-shadow:0 14px 26px rgba(20,34,60,.18);
+    transition:transform 4s cubic-bezier(.2,.1,.1,1);}
+  .wheel-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;
+    display:grid;place-items:center;background:#fff;border:5px solid var(--gold);border-radius:50%;color:var(--red);font-weight:900;box-shadow:0 4px 14px rgba(0,0,0,.16);}
+  .prize-rules{display:grid;gap:6px;margin:12px 0;}
+  .prize-rules div{display:grid;grid-template-columns:92px 1fr 56px;gap:8px;align-items:center;padding:7px 10px;background:#f8fbff;border:1px solid var(--line);border-radius:6px;font-size:14px;}
+  #wheelResult{display:block;width:fit-content;margin-top:12px;padding:10px 14px;color:#7a3d0b;background:var(--gold-soft);border-radius:8px;font-size:18px;font-weight:700;}
+
+  textarea,input[type=text],input[type=number],input[type=date]{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-family:inherit;font-size:14px;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .cfg-row{display:grid;grid-template-columns:1.2fr 2fr .8fr 60px 38px;gap:8px;align-items:center;margin:8px 0;}
+  .cfg-row input[type=color]{width:100%;height:38px;border:1px solid var(--line);border-radius:8px;padding:2px;background:#fff;}
+
+  .stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:10px;}
+  .stat{background:#f3f8ff;border:1px solid #d4e2f4;border-radius:10px;padding:10px;text-align:center;}
+  .stat b{display:block;font-size:22px;color:var(--blue-dark);}
+  .stat span{font-size:13px;color:var(--muted);}
+
+  .list{display:grid;gap:8px;}
+  .list .row{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;}
+  .list .row .grow{flex:1;min-width:0;}
+  .list .row .grow small{color:var(--muted);}
+
+  .filetree{font-family:Consolas,monospace;font-size:13.5px;background:#1e2430;color:#e8edf4;border-radius:12px;padding:16px 18px;overflow:auto;max-height:300px;}
+  .filetree .dir{color:#ffd479;font-weight:700;}
+  .filetree .f{color:#bfe3ff;}
+  .filetree .meta{color:#7f8da3;}
+
+  /* 设置抽屉 */
+  #settingsDrawer{display:none;margin:22px 0;border:1px solid var(--blue);border-radius:var(--radius);background:#f7fbff;padding:22px;}
+  #settingsDrawer h2{color:var(--blue-dark);}
+
+  footer{padding:26px 22px 50px;text-align:center;color:var(--muted);font-size:14px;}
+
+  /* toast */
+  #toast{position:fixed;right:18px;bottom:18px;z-index:200;display:flex;flex-direction:column;gap:10px;align-items:flex-end;}
+  #toast .toast{background:#1f2937;color:#fff;padding:11px 16px;border-radius:10px;font-size:14px;font-weight:700;
+    box-shadow:0 8px 24px rgba(0,0,0,.22);opacity:1;transition:opacity .3s, transform .3s;max-width:340px;}
+  #toast .toast.ok{background:#0f7a3d;}
+  #toast .toast.err{background:#b42318;}
+  #toast .toast.hide{opacity:0;transform:translateY(8px);}
+
+  @media(max-width:760px){
+    .wheel-zone{grid-template-columns:1fr;}
+    .group-pool{grid-template-columns:repeat(2,1fr);}
+    .form-row{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="statusbar">
+  <span class="brand">🧭 闪光班工作台</span>
+  <button id="pathChip" class="path" type="button">未连接 · 点此选择文件夹</button>
+  <span class="spacer"></span>
+  <button id="undoBtn" class="btn ghost" type="button" disabled>↩ 撤销</button>
+  <button id="exportBtn" class="btn secondary" type="button">⬇ 导出</button>
+  <button id="importBtn" class="btn secondary" type="button">⬆ 导入</button>
+  <button id="settingsBtn" class="btn secondary" type="button">⚙ 设置</button>
+</div>
+
+<div class="wrap">
+  <div id="unsupported" class="warn" style="display:none;">
+    ⚠️ 当前浏览器不支持"直接写入文件夹"。请改用 <b>Chrome 或 Edge</b> 打开本文件（不要用微信 / QQ 内置浏览器）。
+  </div>
+
+  <!-- 首屏引导（仅首次/未连接显示） -->
+  <div id="gate" class="gate" style="display:none;">
+    <h2>欢迎使用闪光班工作台</h2>
+    <p class="hint">第一次使用，请选一个<b>专门存放数据的文件夹</b>（例如 <b>D:\闪光班数据</b>）。之后打开会自动连上，<b>不用再选</b>。</p>
+    <button id="gatePick" class="btn primary" type="button" style="font-size:17px;padding:14px 26px;margin-top:8px;">📁 选择数据文件夹</button>
+  </div>
+
+  <!-- 课堂主界面（连上后显示） -->
+  <div id="app" style="display:none;">
+
+    <!-- ① 本周优胜 -->
+    <div class="card">
+      <p class="eyebrow">课堂第一步</p>
+      <div class="weekbar">
+        <h2 style="margin:0;">本周优胜小组</h2>
+        <span id="weekPill" class="weekpill">—</span>
+      </div>
+      <p class="hint">点下面的小组，选 <b>3 个</b>本周优胜；选满即<b>自动保存</b>，并累计进优秀榜（可撤销）。</p>
+      <div id="groupPool" class="group-pool"></div>
+      <div class="slotline">
+        <span id="selHint">已选 <b>0</b> / 3 个</span>
+        <button id="resetWinners" class="btn ghost" type="button" style="display:none;padding:6px 12px;font-size:13px;">重新选择</button>
+      </div>
+      <h3>累计优秀榜</h3>
+      <div id="statsBox" class="stats"><span class="hint">保存一次优胜后会自动统计。</span></div>
+    </div>
+
+    <!-- ② 闪光大转盘 -->
+    <div class="card">
+      <p class="eyebrow">课堂第二步</p>
+      <h2>闪光大转盘</h2>
+      <p class="hint">四类奖励按权重随机出现。抽中即写入记录，并<b>当场生成表扬草稿</b>。</p>
+      <div class="wheel-zone">
+        <div class="wheel-wrap">
+          <div class="pointer"></div>
+          <canvas id="wheel" width="240" height="240"></canvas>
+          <div class="wheel-center">好运</div>
+        </div>
+        <div>
+          <div id="prizeRules" class="prize-rules"></div>
+          <button id="spinBtn" class="btn primary" type="button" style="font-size:18px;">🎡 开启好运</button>
+          <strong id="wheelResult">等待抽取</strong>
+
+          <div id="praiseCard" style="margin-top:16px;display:none;">
+            <label><span>表扬草稿（可修改后保存）</span>
+              <textarea id="praiseDraft" rows="5"></textarea>
+            </label>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button id="savePraise" class="btn primary" type="button">💾 保存表扬</button>
+              <button id="copyPraise" class="btn ghost" type="button">📋 复制</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ③ 最近表扬 -->
+    <div class="panel">
+      <h2>📜 最近表扬存档</h2>
+      <div id="praiseList" class="list"><span class="hint">还没有保存的表扬语。</span></div>
+    </div>
+
+  </div>
+
+  <!-- 设置 / 数据管理抽屉 -->
+  <div id="settingsDrawer">
+    <h2>⚙ 设置与数据</h2>
+    <p class="hint">班级配置、奖励项在这里改；数据怎么备份、迁移、找回也在这里。</p>
+
+    <div class="panel" style="margin-top:12px;">
+      <h3>班级配置</h3>
+      <div class="form-row">
+        <label><span>班级名称</span><input id="cfgClassName" type="text" value="闪光班" /></label>
+        <label><span>学期起始日期（用于自动算第几周）</span><input id="cfgSemester" type="date" /></label>
+      </div>
+      <label><span>小组名单（每行一个，可增删改）</span><textarea id="cfgGroups" rows="8"></textarea></label>
+      <h3>转盘奖励项（名称 / 说明 / 权重 / 颜色）</h3>
+      <div id="cfgPrizes"></div>
+      <button id="addPrize" class="btn ghost" type="button" style="margin-top:6px;">+ 增加一项奖励</button>
+      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+        <button id="saveCfg" class="btn primary" type="button">保存配置</button>
+        <button id="resetCfg" class="btn danger" type="button">恢复默认配置</button>
+      </div>
+    </div>
+
+    <div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px;">
+      <div class="panel">
+        <h3>📦 整包导出 / 导入（迁移备份）</h3>
+        <p class="hint">导出：整个数据文件夹打包成一个 .json，可发同事或拷到另一台电脑。<br/>导入：选一个导出的 .json 恢复（同名覆盖）。</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button id="export2" class="btn primary" type="button">⬇ 导出整包</button>
+          <button id="import2" class="btn secondary" type="button">⬆ 导入恢复</button>
+        </div>
+        <input id="importFile" type="file" accept="application/json,.json" style="display:none;" />
+      </div>
+      <div class="panel">
+        <h3>📂 当前文件夹内容</h3>
+        <div id="fileTree" class="filetree">（连接后显示）</div>
+      </div>
+    </div>
+
+    <div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px;">
+      <div class="panel">
+        <h3>🗑 回收站（误删可恢复）</h3>
+        <div id="trashList" class="list"><span class="hint">暂无回收内容。</span></div>
+        <div style="margin-top:10px;"><button id="emptyTrash" class="btn danger" type="button">清空回收站</button></div>
+      </div>
+      <div class="panel">
+        <h3>🕑 本次操作记录（可撤销）</h3>
+        <div id="opsList" class="list"><span class="hint">本次操作会出现在这里，可逐步撤销。</span></div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:18px;">
+      <h3>💾 自动备份</h3>
+      <p class="hint">每次覆盖重要文件前，系统自动留一份带时间戳的备份在「_backups」，可随时恢复。</p>
+      <div id="bakList" class="list"><span class="hint">暂无备份。</span></div>
+    </div>
+  </div>
+</div>
+
+<footer>🧭 闪光班工作台 · 数据全部存于你选择的文件夹，可备份、可迁移、可撤销</footer>
+
+<div id="toast"></div>
+
+<script>
+/* =========================================================================
+   闪光班工作台 · 交付版（产品化 UX：自动绑定文件夹 / 单流课堂 / 减少点击）
+   设计主线：班级工作台面向"学生/教师课堂动作"，先想清动作，再写功能。
+   数据用浏览器"文件系统访问 API"写进用户选择的文件夹，并提供
+   备份 / 回收站 / 撤销 / 导出导入迁移 四重保障。
+   ========================================================================= */
+(function(){
+  "use strict";
+  const el=id=>document.getElementById(id);
+  const DEFAULT_GROUPS=["吃光组","合光组","月光组","找光组","金光组","星光组","寻光组","目光组","发光组","阳光组","领光组","争光组"];
+  const DEFAULT_PRIZES=[
+    {name:"进步时刻",detail:"小组低分 +3 分",weight:4,color:"#2ecc71"},
+    {name:"飞跃时刻",detail:"小组 +4 分",weight:3,color:"#3498db"},
+    {name:"分享时刻",detail:"一起分享点心",weight:2,color:"#e67e22"},
+    {name:"荣耀时刻",detail:"合影发家长群表扬",weight:1,color:"#f1c40f"}
+  ];
+  const BAK="_backups", TRASH="_trash";
+  let CFG=null;
+  let selected=[];
+  let latestPrize=null;
+  let rotation=0, spinning=false;
+  let undoStack=[];
+  let winnersUndoObj=null;   // 当前周优胜的撤销对象
+
+  /* ---------------- 基础 ---------------- */
+  function toast(msg,type){
+    const box=el("toast"); const d=document.createElement("div");
+    d.className="toast "+(type||""); d.textContent=msg; box.appendChild(d);
+    setTimeout(()=>{d.classList.add("hide"); setTimeout(()=>d.remove(),320);},2600);
+  }
+  function stamp(){return Date.now();}
+  function fmtTime(ts){try{return new Date(ts).toLocaleString("zh-CN");}catch(e){return String(ts);}}
+  function pad(n){return (n<10?"0":"")+n;}
+  function mondayOf(d){ const x=new Date(d); const day=(x.getDay()+6)%7; x.setDate(x.getDate()-day); x.setHours(0,0,0,0); return x; }
+  function esc(s){return String(s==null?"":s).replace(/"/g,'&quot;');}
+
+  /* 当前周标签：按学期起始日推算第几周 */
+  function currentWeekLabel(){
+    const base=CFG&&CFG.semesterStart?new Date(CFG.semesterStart):mondayOf(new Date());
+    const w=Math.floor((mondayOf(new Date())-mondayOf(base))/604800000)+1;
+    const yr=(CFG&&CFG.semesterStart?new Date(CFG.semesterStart):new Date()).getFullYear();
+    return yr+"-第"+pad(w)+"周";
+  }
+
+  /* =====================================================================
+     存储层 Store：文件夹读写 + 备份 + 回收站 + 导出导入
+     ===================================================================== */
+  const Store=(()=>{
+    let dirHandle=null;
+    const DB="flash-workbench", ST="handles", KEY="dataDir";
+    function idb(){return new Promise((res,rej)=>{const r=indexedDB.open(DB,1);
+      r.onupgradeneeded=()=>r.result.createObjectStore(ST);
+      r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error);});}
+    async function saveHandle(h){const db=await idb();return new Promise((res,rej)=>{const tx=db.transaction(ST,"readwrite");
+      tx.objectStore(ST).put(h,KEY);tx.oncomplete=res;tx.onerror=()=>rej(tx.error);});}
+    async function loadHandle(){const db=await idb();return new Promise(res=>{const tx=db.transaction(ST,"readonly");
+      const rq=tx.objectStore(ST).get(KEY);rq.onsuccess=()=>res(rq.result||null);rq.onerror=()=>res(null);});}
+
+    async function pickFolder(){ if(!window.showDirectoryPicker)throw new Error("unsupported");
+      const h=await window.showDirectoryPicker({mode:"readwrite"});
+      if(await h.requestPermission({mode:"readwrite"})!=="granted")throw new Error("denied");
+      dirHandle=h; await saveHandle(h); return h; }
+
+    /* 自动绑定：取回句柄后直接请求读写权限（只弹一个指甲盖大的"允许"提示，不弹文件夹选择器） */
+    async function restore(){ const h=await loadHandle(); if(!h)return null;
+      try{ if(await h.requestPermission({mode:"readwrite"})==="granted"){ dirHandle=h; return h; } }catch(e){}
+      return null; }
+
+    const parts=p=>p.split("/");
+    async function ensureDir(handle,ps){let d=handle; for(const n of ps){d=await d.getDirectoryHandle(n,{create:true});} return d;}
+    async function getFileHandle(path,create){ const ps=parts(path); const dir=await ensureDir(dirHandle,ps.slice(0,-1)); return dir.getFileHandle(ps[ps.length-1],{create}); }
+    async function exists(path){ try{ await getFileHandle(path,false); return true; }catch(e){ return false; } }
+    async function writeRaw(path,data){ const fh=await getFileHandle(path,true); const w=await fh.createWritable(); await w.write(JSON.stringify(data,null,2)); await w.close(); }
+    async function writeText(path,text){ const fh=await getFileHandle(path,true); const w=await fh.createWritable(); await w.write(text); await w.close(); }
+    async function readJson(path){ try{ const fh=await getFileHandle(path,false); const f=await fh.getFile(); return JSON.parse(await f.text()); }catch(e){ return null; } }
+    async function deleteRaw(path){ const ps=parts(path); const dir=await ensureDir(dirHandle,ps.slice(0,-1)); await dir.removeEntry(ps[ps.length-1]); }
+
+    async function writeJson(path,data){ if(await exists(path)){ await backupFile(path); } await writeRaw(path,data); }
+    async function appendJson(path,item){ const arr=await readJson(path)||[]; arr.push(item); await writeJson(path,arr); return arr; }
+    async function removeLast(path){ const arr=await readJson(path)||[]; if(!arr.length)return null; const it=arr.pop();
+      if(arr.length) await writeJson(path,arr); else await deleteRaw(path); return it; }
+
+    async function backupFile(path){ const data=await readJson(path); if(data==null)return null;
+      const bpath=BAK+"/"+path+"@"+stamp(); try{ await writeRaw(bpath,data); return bpath; }catch(e){ return null; } }
+    async function restoreBackup(bpath){ const data=await readJson(bpath); if(data==null)return false;
+      const orig=bpath.slice(BAK.length+1).replace(/@\d+$/,""); await writeJson(orig,data); return true; }
+    async function trashFile(path){ const data=await readJson(path); if(data==null)return null;
+      const tpath=TRASH+"/"+path+"@"+stamp(); try{ await writeRaw(tpath,data); await deleteRaw(path); return tpath; }catch(e){ return null; } }
+    async function restoreTrash(tpath){ const data=await readJson(tpath); if(data==null)return false;
+      const orig=tpath.slice(TRASH.length+1).replace(/@\d+$/,""); await writeJson(orig,data); return true; }
+
+    async function listTree(){ const out=[];
+      async function walk(d,dirPath,indent){ for await(const [name,handle] of d.entries()){
+        if(handle.kind==="directory"){ out.push({type:"dir",name,dir:dirPath,prefix:indent}); await walk(handle, dirPath?dirPath+"/"+name:name, indent+"  "); }
+        else{ const f=await handle.getFile(); out.push({type:"file",name,dir:dirPath,prefix:indent,size:f.size,date:f.lastModified}); } } }
+      await walk(dirHandle,"",""); return out; }
+
+    async function exportAll(){ const tree=await listTree(); const files={};
+      for(const t of tree){ if(t.type!=="file")continue;
+        if(t.dir&&(t.dir===BAK||t.dir.startsWith(BAK+"/")))continue;
+        if(t.dir&&(t.dir===TRASH||t.dir.startsWith(TRASH+"/")))continue;
+        const rel=(t.dir?t.dir+"/":"")+t.name; files[rel]=await readJson(rel); }
+      return {app:"闪光班工作台", version:1, exportedAt:new Date().toISOString(), files}; }
+    async function importAll(payload){ let n=0; const files=payload&&payload.files||{};
+      for(const rel of Object.keys(files)){ await writeJson(rel,files[rel]); n++; } return n; }
+
+    return {pickFolder,restore,writeJson,writeText,readJson,appendJson,removeLast,listTree,
+      backupFile,restoreBackup,trashFile,restoreTrash,exportAll,importAll,exists,deleteFile:deleteRaw,
+      path:()=>dirHandle?dirHandle.name:"未选择",ready:()=>!!dirHandle};
+  })();
+
+  /* =====================================================================
+     撤销系统
+     ===================================================================== */
+  function pushUndo(label,undoFn){ const obj={label,undo:undoFn,ts:stamp()}; undoStack.push(obj); renderOps(); el("undoBtn").disabled=undoStack.length===0; return obj; }
+  async function doUndo(){ const a=undoStack.pop(); if(!a)return;
+    try{ await a.undo(); toast("已撤销："+a.label,"ok"); }
+    catch(e){ undoStack.push(a); toast("撤销失败："+e.message,"err"); }
+    renderOps(); el("undoBtn").disabled=undoStack.length===0; await refreshAll(); }
+  function renderOps(){ const box=el("opsList");
+    if(!undoStack.length){ box.innerHTML='<span class="hint">本次操作会出现在这里，可逐步撤销。</span>'; return; }
+    box.innerHTML=""; [...undoStack].reverse().forEach(a=>{
+      const row=document.createElement("div"); row.className="row";
+      row.innerHTML='<div class="grow">'+a.label+'<br/><small>'+fmtTime(a.ts)+'</small></div>';
+      const b=document.createElement("button"); b.className="btn ghost"; b.textContent="撤销"; b.style.padding="6px 12px"; b.style.fontSize="13px";
+      b.onclick=async()=>{ const idx=undoStack.indexOf(a); if(idx>=0)undoStack.splice(idx,1);
+        try{ await a.undo(); toast("已撤销："+a.label,"ok"); }catch(e){ undoStack.push(a); toast("撤销失败："+e.message,"err"); }
+        renderOps(); el("undoBtn").disabled=undoStack.length===0; await refreshAll(); };
+      row.appendChild(b); box.appendChild(row);
+    }); }
+
+  /* =====================================================================
+     配置
+     ===================================================================== */
+  async function loadConfig(){
+    let c=await Store.readJson("配置/班级设置.json");
+    if(!c){ c={className:"闪光班",semesterStart:mondayOf(new Date()).toISOString().slice(0,10),groups:[...DEFAULT_GROUPS],prizes:JSON.parse(JSON.stringify(DEFAULT_PRIZES))}; }
+    else{ if(!c.semesterStart)c.semesterStart=mondayOf(new Date()).toISOString().slice(0,10);
+      if(!c.groups||!c.groups.length)c.groups=[...DEFAULT_GROUPS];
+      if(!c.prizes||!c.prizes.length)c.prizes=JSON.parse(JSON.stringify(DEFAULT_PRIZES)); }
+    CFG=c; return c;
+  }
+  async function saveConfig(c){ await Store.writeJson("配置/班级设置.json",c); CFG=c; }
+  function renderConfigUI(){
+    el("cfgClassName").value=CFG.className||"闪光班";
+    el("cfgSemester").value=CFG.semesterStart||mondayOf(new Date()).toISOString().slice(0,10);
+    el("cfgGroups").value=(CFG.groups||[]).join("\n");
+    const box=el("cfgPrizes"); box.innerHTML="";
+    (CFG.prizes||[]).forEach((p,i)=>{
+      const row=document.createElement("div"); row.className="cfg-row";
+      row.innerHTML='<input type="text" data-k="name" value="'+esc(p.name)+'">'+
+        '<input type="text" data-k="detail" value="'+esc(p.detail)+'">'+
+        '<input type="number" min="0" data-k="weight" value="'+esc(p.weight)+'">'+
+        '<input type="color" data-k="color" value="'+esc(p.color)+'">'+
+        '<button class="btn danger" type="button" style="padding:6px;">✕</button>';
+      row.querySelector('button').onclick=()=>{ CFG.prizes.splice(i,1); renderConfigUI(); };
+      box.appendChild(row);
+    });
+  }
+
+  /* =====================================================================
+     ① 本周优胜（选满 3 个自动保存）
+     ===================================================================== */
+  function renderGroups(){
+    const pool=el("groupPool"); pool.innerHTML=""; pool.classList.remove("locked");
+    (CFG.groups||[]).forEach(g=>{
+      const c=document.createElement("div"); c.className="chip"; c.textContent=g;
+      c.onclick=()=>toggleSelect(g,c); pool.appendChild(c);
+    });
+  }
+  function toggleSelect(g,chip){
+    if(el("groupPool").classList.contains("locked"))return;
+    const i=selected.indexOf(g);
+    if(i>=0){ selected.splice(i,1); chip.classList.remove("picked"); }
+    else{ if(selected.length>=3){ toast("优胜只有 3 个，请先移除一个。","err"); return; }
+      selected.push(g); chip.classList.add("picked"); }
+    renderSelHint();
+    if(selected.length===3) autoSaveWinners();
+  }
+  function renderSelHint(){ el("selHint").innerHTML="已选 <b>"+selected.length+"</b> / 3 个"; }
+  async function autoSaveWinners(){
+    const week=currentWeekLabel();
+    const path="优胜记录/"+week+".json";
+    const record={week,winners:[...selected],savedAt:new Date().toISOString()};
+    await Store.writeJson(path,record);
+    winnersUndoObj=pushUndo("保存优胜 · "+week, async()=>{ await Store.trashFile(path); });
+    el("groupPool").classList.add("locked");
+    el("resetWinners").style.display="inline-block";
+    toast("已保存："+week+" 的 3 个优胜小组 ✓（可撤销）","ok");
+    await refreshStats();
+  }
+  async function resetWinners(){
+    if(winnersUndoObj){ try{ await winnersUndoObj.undo(); }catch(e){} }
+    const idx=undoStack.indexOf(winnersUndoObj); if(idx>=0)undoStack.splice(idx,1);
+    winnersUndoObj=null; selected=[]; renderSelHint();
+    el("groupPool").classList.remove("locked"); el("resetWinners").style.display="none";
+    document.querySelectorAll(".chip").forEach(c=>c.classList.remove("picked"));
+    renderOps(); el("undoBtn").disabled=undoStack.length===0; await refreshStats();
+  }
+  async function refreshStats(){
+    const box=el("statsBox"); box.innerHTML="";
+    const tree=await Store.listTree();
+    const weeks=tree.filter(t=>t.type==="file"&&t.name.endsWith(".json")&&t.dir==="优胜记录");
+    const counts={};
+    for(const w of weeks){ const d=await Store.readJson("优胜记录/"+w.name); if(d&&d.winners)d.winners.forEach(g=>counts[g]=(counts[g]||0)+1); }
+    if(Object.keys(counts).length===0){ box.innerHTML='<span class="hint">暂时还没有优胜记录。</span>'; return; }
+    Object.entries(counts).sort((a,b)=>b[1]-a[1]).forEach(([g,n])=>{
+      const d=document.createElement("div"); d.className="stat"; d.innerHTML="<b>"+n+"</b><span>"+g+"</span>"; box.appendChild(d);
+    });
+  }
+
+  /* =====================================================================
+     ② 转盘
+     ===================================================================== */
+  function buildWheel(){
+    const canvas=el("wheel"); if(!canvas)return; const ctx=canvas.getContext("2d");
+    const prizes=CFG.prizes||DEFAULT_PRIZES;
+    const total=prizes.reduce((s,p)=>s+(+p.weight||0),0)||1;
+    const size=canvas.width,center=size/2; let start=-Math.PI/2; ctx.clearRect(0,0,size,size);
+    prizes.forEach(p=>{
+      const w=+p.weight||0; const slice=(w/total)*Math.PI*2,mid=start+slice/2;
+      ctx.beginPath(); ctx.fillStyle=p.color||"#ccc"; ctx.moveTo(center,center);
+      ctx.arc(center,center,center,start,start+slice); ctx.closePath(); ctx.fill();
+      ctx.lineWidth=4; ctx.strokeStyle="#fff"; ctx.stroke();
+      ctx.save(); ctx.translate(center,center); ctx.rotate(mid);
+      ctx.textAlign="center"; ctx.fillStyle="#fff"; ctx.font="bold 15px Microsoft YaHei";
+      ctx.shadowColor="rgba(0,0,0,.28)"; ctx.shadowBlur=4; ctx.fillText(p.name,center*0.58,6); ctx.restore();
+      start+=slice;
+    });
+  }
+  function renderPrizeRules(){
+    const box=el("prizeRules"); box.innerHTML="";
+    (CFG.prizes||[]).forEach(p=>{
+      const d=document.createElement("div");
+      d.innerHTML='<b>'+esc(p.name)+'</b><span>'+esc(p.detail)+'</span><em>权重 '+esc(p.weight)+'</em>';
+      box.appendChild(d);
+    });
+  }
+  function pickPrize(){ const prizes=CFG.prizes||DEFAULT_PRIZES; const total=prizes.reduce((s,p)=>s+(+p.weight||0),0)||1;
+    let r=Math.random()*total; for(const p of prizes){ r-=(+p.weight||0); if(r<=0)return p; } return prizes[0]; }
+  function prizeDegree(p){ const prizes=CFG.prizes||DEFAULT_PRIZES; const total=prizes.reduce((s,x)=>s+(+x.weight||0),0)||1;
+    let deg=0; for(const it of prizes){ const span=((+it.weight||0)/total)*360; if(it===p)return deg+span/2; deg+=span; } return 0; }
+  async function spin(){
+    if(spinning)return; spinning=true; el("spinBtn").disabled=true; el("wheelResult").textContent="好运抽取中...";
+    const prize=pickPrize(); const target=360-prizeDegree(prize);
+    rotation+=360*5+target-(rotation%360); el("wheel").style.transform="rotate("+rotation+"deg)";
+    setTimeout(async()=>{
+      latestPrize=prize; el("wheelResult").textContent="抽中："+prize.name+"｜"+prize.detail;
+      spinning=false; el("spinBtn").disabled=false;
+      await Store.appendJson("转盘记录/转盘历史.json",{time:new Date().toISOString(),prize:prize.name,detail:prize.detail});
+      pushUndo("转盘抽取 · "+prize.name, async()=>{ await Store.removeLast("转盘记录/转盘历史.json"); });
+      showPraiseDraft(prize);
+      await refreshPraiseList();
+    },4100);
+  }
+  function showPraiseDraft(prize){
+    const sub="本周优胜小组";
+    const kw=prize.name+"、内心发光、做事有方";
+    const ev='本周优胜小组抽中了"'+prize.name+'："'+prize.detail+'。';
+    const text="【闪光表扬 · "+sub+"】\n\n今天，老师看见了你们身上的光："+ev+
+      "\n\n这背后，是"+kw+"。愿你们继续做内心发光、做事有方的闪光少年。";
+    el("praiseDraft").value=text;
+    el("praiseCard").style.display="block";
+    el("praiseCard").scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+
+  /* =====================================================================
+     表扬存档
+     ===================================================================== */
+  async function savePraise(){
+    const txt=el("praiseDraft").value.trim();
+    if(!txt){ toast("请先开启转盘生成表扬草稿。","err"); return; }
+    const week=currentWeekLabel();
+    const path="表扬存档/表扬语-"+week+".json";
+    await Store.appendJson(path,{time:new Date().toISOString(),text:txt});
+    pushUndo("表扬存档 · "+week, async()=>{ await Store.removeLast(path); });
+    toast("表扬语已保存到「表扬存档」文件夹。","ok");
+    await refreshPraiseList();
+  }
+  async function refreshPraiseList(){
+    const box=el("praiseList"); box.innerHTML="";
+    const arr=await Store.readJson("表扬存档/表扬语-"+currentWeekLabel()+".json")||[];
+    if(!arr.length){ box.innerHTML='<span class="hint">还没有保存的表扬语。</span>'; return; }
+    [...arr].reverse().slice(0,8).forEach(r=>{
+      const row=document.createElement("div"); row.className="row";
+      row.innerHTML='<div class="grow">'+esc((r.text||"").slice(0,40).replace(/\n/g,""))+'…<br/><small>'+(r.time?fmtTime(r.time):"")+'</small></div>';
+      box.appendChild(row);
+    });
+  }
+
+  /* =====================================================================
+     数据管理
+     ===================================================================== */
+  async function refreshStorage(){
+    if(!Store.ready())return;
+    const tree=await Store.listTree();
+    const box=el("fileTree");
+    if(tree.length===0){ box.innerHTML='<span class="meta">（空文件夹）</span>'; return; }
+    box.innerHTML=tree.map(t=>{
+      if(t.type==="dir")return '<div><span class="dir">📂 '+t.prefix+t.name+'/</span></div>';
+      const kb=(t.size/1024).toFixed(1)+" KB"; const dt=fmtTime(t.date);
+      return '<div><span class="f">📄 '+t.prefix+t.name+'</span> <span class="meta">'+kb+" · "+dt+"</span></div>";
+    }).join("");
+    const trash=tree.filter(t=>t.type==="file"&&t.dir&&(t.dir===TRASH||t.dir.startsWith(TRASH+"/")));
+    const tl=el("trashList");
+    if(!trash.length){ tl.innerHTML='<span class="hint">暂无回收内容。</span>'; }
+    else{ tl.innerHTML=""; trash.forEach(t=>{
+      const rel=((t.dir?t.dir+"/":"")+t.name); const orig=rel.slice(TRASH.length+1).replace(/@\d+$/,"");
+      const row=document.createElement("div"); row.className="row";
+      row.innerHTML='<div class="grow">'+esc(orig)+'<br/><small>删除于 '+fmtTime(t.date)+'</small></div>';
+      const b=document.createElement("button"); b.className="btn ghost"; b.textContent="恢复"; b.style.padding="6px 12px"; b.style.fontSize="13px";
+      b.onclick=async()=>{ if(await Store.restoreTrash(rel)){ toast("已恢复："+orig,"ok"); await refreshAll(); } else toast("恢复失败","err"); };
+      row.appendChild(b); tl.appendChild(row);
+    }); }
+    const bak=tree.filter(t=>t.type==="file"&&t.dir&&(t.dir===BAK||t.dir.startsWith(BAK+"/")));
+    const bl=el("bakList");
+    if(!bak.length){ bl.innerHTML='<span class="hint">暂无备份。</span>'; }
+    else{ bl.innerHTML=""; bak.forEach(t=>{
+      const rel=((t.dir?t.dir+"/":"")+t.name); const orig=rel.slice(BAK.length+1).replace(/@\d+$/,"");
+      const row=document.createElement("div"); row.className="row";
+      row.innerHTML='<div class="grow">'+esc(orig)+'<br/><small>备份于 '+fmtTime(t.date)+'</small></div>';
+      const b=document.createElement("button"); b.className="btn ghost"; b.textContent="恢复"; b.style.padding="6px 12px"; b.style.fontSize="13px";
+      b.onclick=async()=>{ if(await Store.restoreBackup(rel)){ toast("已从备份恢复："+orig,"ok"); await refreshAll(); } else toast("恢复失败","err"); };
+      row.appendChild(b); bl.appendChild(row);
+    }); }
+  }
+  async function exportData(){
+    if(!Store.ready()){ toast("请先选择数据文件夹。","err"); return; }
+    const payload=await Store.exportAll();
+    const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+    const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+    a.download="闪光班数据-导出-"+new Date().toISOString().slice(0,10)+".json";
+    document.body.appendChild(a); a.click(); a.remove();
+    toast("已导出整包数据（"+Object.keys(payload.files).length+" 个文件）","ok");
+  }
+  function importData(){ if(!Store.ready()){ toast("请先选择数据文件夹。","err"); return; } el("importFile").click(); }
+  async function onImportFile(e){
+    const file=e.target.files&&e.target.files[0]; e.target.value="";
+    if(!file)return;
+    if(!confirm("导入将把备份数据写入当前文件夹（同名文件会被覆盖），继续？"))return;
+    try{ const payload=JSON.parse(await file.text()); const n=await Store.importAll(payload);
+      toast("已恢复 "+n+" 个文件到当前文件夹","ok"); await refreshAll(); }
+    catch(err){ toast("导入失败："+err.message,"err"); }
+  }
+  async function emptyTrash(){
+    if(!confirm("确定清空回收站？此操作不可恢复。"))return;
+    const tree=await Store.listTree();
+    const trash=tree.filter(t=>t.type==="file"&&t.dir&&(t.dir===TRASH||t.dir.startsWith(TRASH+"/")));
+    for(const t of trash){ const rel=((t.dir?t.dir+"/":"")+t.name); try{ await Store.deleteFile(rel); }catch(e){} }
+    toast("回收站已清空","ok"); await refreshAll();
+  }
+
+  /* =====================================================================
+     初始化
+     ===================================================================== */
+  async function refreshAll(){ await refreshStats(); await refreshStorage(); await refreshPraiseList(); if(CFG){ renderGroups(); buildWheel(); renderPrizeRules(); } }
+
+  function showGate(show){ el("gate").style.display=show?"block":"none"; el("app").style.display=show?"none":"block"; }
+  function setPathChip(){
+    const c=el("pathChip");
+    if(Store.ready()){ c.textContent="📁 "+Store.path(); c.classList.add("ok"); }
+    else{ c.textContent="未连接 · 点此选择文件夹"; c.classList.remove("ok"); }
+  }
+  async function onFolderReady(){
+    showGate(false); setPathChip();
+    await loadConfig();
+    if(!await Store.exists("配置/班级设置.json")){ await saveConfig(CFG); }
+    if(!await Store.exists("使用说明.txt")){ await writeReadme(); }
+    el("weekPill").textContent=currentWeekLabel();
+    renderConfigUI(); renderGroups(); buildWheel(); renderPrizeRules();
+    await refreshAll();
+  }
+  async function writeReadme(){
+    const text=
+"闪光班工作台 · 使用说明\n"+
+"================================\n"+
+"1. 本应用是一个 HTML 文件，请用 Chrome 或 Edge 打开。\n"+
+"2. 第一次打开请点「选择文件夹」，选一个专门存放数据的文件夹（如 D:\\闪光班数据）。\n"+
+"   之后打开会自动连上，不用再选。\n"+
+"3. 所有数据都会写进这个文件夹，结构如下：\n"+
+"   ├─ 配置/        班级设置（班级名、小组、奖励项）\n"+
+"   ├─ 优胜记录/    每周优胜小组\n"+
+"   ├─ 转盘记录/    大转盘抽取历史\n"+
+"   ├─ 表扬存档/    生成的表扬语\n"+
+"   ├─ _backups/    自动备份（覆盖前留档，可恢复）\n"+
+"   └─ _trash/      回收站（误删可恢复）\n"+
+"4. 想备份或换电脑：点顶部「导出」得到 .json，到新电脑「导入」即可迁移。\n"+
+"5. 操作失误：顶部「撤销」，或在「⚙ 设置」里从回收站 / 备份恢复。\n";
+    await Store.writeText("使用说明.txt",text);
+  }
+
+  async function pick(){
+    try{ await Store.pickFolder(); await onFolderReady(); }
+    catch(e){ if(e.message==="unsupported"){ el("unsupported").style.display="block"; } else toast("未选择文件夹或权限被拒，请重试。","err"); }
+  }
+  async function ensureReady(){
+    if(Store.ready()){ await onFolderReady(); return; }
+    const h=await Store.restore();           // 自动绑定：静默重授权，不弹文件夹选择器
+    if(h){ await onFolderReady(); } else { setPathChip(); showGate(true); }
+  }
+
+  /* ---------------- 事件绑定 ---------------- */
+  el("pathChip").onclick=()=>{ if(Store.ready()){ if(confirm("更换数据文件夹？当前数据不会移动，新文件夹将作为后续存储位置。"))pick(); } else pick(); };
+  el("gatePick").onclick=pick;
+  el("undoBtn").onclick=doUndo;
+  el("exportBtn").onclick=exportData;
+  el("importBtn").onclick=importData;
+  el("export2").onclick=exportData;
+  el("import2").onclick=importData;
+  el("importFile").addEventListener("change",onImportFile);
+  el("emptyTrash").onclick=emptyTrash;
+  el("resetWinners").onclick=resetWinners;
+  el("spinBtn").onclick=spin;
+  el("savePraise").onclick=savePraise;
+  el("copyPraise").onclick=()=>{ const t=el("praiseDraft").value; if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast("已复制表扬草稿","ok"),()=>toast("复制失败","err")); };
+  el("settingsBtn").onclick=()=>{ const d=el("settingsDrawer"); const open=d.style.display!=="block";
+    d.style.display=open?"block":"none"; if(open){ renderConfigUI(); refreshStorage(); el("weekPill").textContent=currentWeekLabel(); } };
+
+  el("saveCfg").onclick=async()=>{
+    const groups=el("cfgGroups").value.split("\n").map(s=>s.trim()).filter(Boolean);
+    const prizes=[]; el("cfgPrizes").querySelectorAll(".cfg-row").forEach(row=>{
+      const g=k=>row.querySelector('[data-k="'+k+'"]').value;
+      prizes.push({name:g("name"),detail:g("detail"),weight:(+g("weight")||0),color:g("color")});
+    });
+    if(!groups.length){ toast("请至少填写一个小组。","err"); return; }
+    if(!prizes.length){ toast("请至少保留一项奖励。","err"); return; }
+    const c={className:el("cfgClassName").value.trim()||"闪光班",semesterStart:el("cfgSemester").value||mondayOf(new Date()).toISOString().slice(0,10),groups,prizes};
+    await saveConfig(c); renderGroups(); buildWheel(); renderPrizeRules();
+    el("weekPill").textContent=currentWeekLabel();
+    toast("配置已保存并生效","ok"); await refreshAll();
+  };
+  el("resetCfg").onclick=async()=>{
+    if(!confirm("恢复为默认配置？当前自定义的小组和奖励将被覆盖。"))return;
+    CFG={className:"闪光班",semesterStart:mondayOf(new Date()).toISOString().slice(0,10),groups:[...DEFAULT_GROUPS],prizes:JSON.parse(JSON.stringify(DEFAULT_PRIZES))};
+    await saveConfig(CFG); renderConfigUI(); renderGroups(); buildWheel(); renderPrizeRules();
+    el("weekPill").textContent=currentWeekLabel();
+    toast("已恢复默认配置","ok"); await refreshAll();
+  };
+  el("addPrize").onclick=()=>{ CFG.prizes.push({name:"新奖励",detail:"说明",weight:1,color:"#9b59b6"}); renderConfigUI(); };
+
+  if(!window.showDirectoryPicker){ el("unsupported").style.display="block"; }
+  ensureReady();
+})();
+</script>
+</body>
+</html>

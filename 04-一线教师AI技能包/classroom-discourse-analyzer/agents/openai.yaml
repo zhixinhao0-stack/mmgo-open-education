@@ -1,0 +1,4 @@
+interface:
+  display_name: "课堂反馈"
+  short_description: "分析语文课堂逐字稿中的教师反馈话语策略"
+  default_prompt: "请使用课堂反馈技能分析我提供的课堂逐字稿。"

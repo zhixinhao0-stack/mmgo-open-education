@@ -1,0 +1,12 @@
+interface:
+  display_name: 段落型子弹笔记
+  short_description: 把录音稿和零散思考整理成高密度、可复用的段落型子弹笔记
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

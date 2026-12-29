@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0" />
+  <title>郝渝州 · MMGO 开源教育知识库与工具箱</title>
+  <meta name="description" content="用「开源」的理念，关注每一位教育者。汇总小学语文实操手册、名师拆解、公众号原创文章、教师 AI Skills、五下整册 AI 赋能教案与断网可用的开源班级工作台。" />
+  <meta name="theme-color" content="#FAF8F4" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css" />
+  <style>
+    :root {
+      --paper: #FAF8F4;
+      --sheet: #FFFFFF;
+      --paper-tint: #F3EFE7;
+      --sky: #3A78BC;
+      --sky-deep: #235082;
+      --sky-mist: #EEF5FC;
+      --leaf: #D4603C;
+      --leaf-wash: #FDF1EC;
+      --ink: #1C2530;
+      --ink-2: #43505E;
+      --ink-muted: #6C7886;
+      --rule: rgba(28, 37, 48, 0.11);
+      --theme-color: #3A78BC;
+    }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Coverpage */
+    section.cover {
+      background:
+        radial-gradient(ellipse 75% 55% at 15% 10%, rgba(58, 120, 188, 0.12), transparent 65%),
+        radial-gradient(ellipse 65% 50% at 88% 85%, rgba(212, 96, 60, 0.11), transparent 65%),
+        var(--paper) !important;
+      color: var(--ink);
+    }
+    section.cover .cover-main > h1 {
+      font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      margin-bottom: 0.6rem;
+    }
+    section.cover .cover-main > h1 small {
+      color: var(--leaf);
+      font-family: "Noto Sans SC", sans-serif;
+      font-weight: 600;
+      font-size: 0.42em;
+      margin-left: 0.5rem;
+    }
+    section.cover blockquote {
+      font-size: 1.15rem;
+      color: var(--ink-2);
+      max-width: 680px;
+      margin: 1rem auto 1.4rem;
+      line-height: 1.75;
+    }
+    section.cover ul {
+      max-width: 680px;
+      margin: 0 auto 2rem;
+      color: var(--ink-2);
+      line-height: 1.9;
+    }
+    section.cover .cover-main > p:last-child a {
+      border-radius: 999px;
+      padding: 0.72em 1.85em;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      border: 1.5px solid var(--sky);
+      color: var(--sky-deep);
+      transition: all 0.2s ease;
+    }
+    section.cover .cover-main > p:last-child a:last-child {
+      background: var(--sky);
+      color: #fff;
+    }
+    section.cover .cover-main > p:last-child a:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px -10px rgba(35, 80, 130, 0.35);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background-color: var(--paper-tint);
+      border-right: 1px solid var(--rule);
+      padding-top: 12px;
+    }
+    .sidebar .app-name-link {
+      font-family: "Noto Serif SC", Georgia, serif;
+      font-weight: 900;
+      font-size: 1.15rem;
+      color: var(--ink);
+    }
+    .sidebar ul li a {
+      color: var(--ink-2);
+      font-size: 13.5px;
+      line-height: 1.6;
+      padding: 2px 0;
+    }
+    .sidebar ul li.active > a {
+      color: var(--sky-deep);
+      font-weight: 700;
+      border-right: 2px solid var(--leaf);
+    }
+    .sidebar-nav li > strong, .sidebar-nav > ul > li > p > strong {
+      color: var(--ink);
+      font-size: 13px;
+      letter-spacing: 0.02em;
+    }
+    .search input {
+      background: var(--sheet) !important;
+      border: 1px solid var(--rule) !important;
+      border-radius: 8px !important;
+      color: var(--ink) !important;
+    }
+    .search .matching-post {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    /* Content Sheet */
+    .content {
+      background: var(--paper);
+    }
+    .markdown-section {
+      max-width: 840px;
+      padding: 40px 44px 80px;
+      background: var(--sheet);
+      margin: 28px auto 48px;
+      border-radius: 16px;
+      border: 1px solid var(--rule);
+      box-shadow: 0 22px 48px -28px rgba(35, 80, 130, 0.16);
+      font-size: 15.5px;
+      line-height: 1.85;
+      color: var(--ink-2);
+    }
+    .markdown-section h1,
+    .markdown-section h2,
+    .markdown-section h3 {
+      font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .markdown-section h1 {
+      font-size: 1.9rem;
+      padding-bottom: 0.4em;
+      border-bottom: 2px solid var(--sky-mist);
+    }
+    .markdown-section h2 {
+      font-size: 1.38rem;
+      margin-top: 2.1em;
+      padding-left: 12px;
+      border-left: 4px solid var(--sky);
+    }
+    .markdown-section h3 {
+      font-size: 1.12rem;
+      margin-top: 1.5em;
+    }
+    .markdown-section blockquote {
+      background: var(--sky-mist);
+      border-left: 4px solid var(--sky);
+      border-radius: 0 8px 8px 0;
+      padding: 12px 18px;
+      color: var(--ink-2);
+      margin: 1.2em 0;
+    }
+    .markdown-section blockquote p {
+      margin: 0.35em 0;
+    }
+    .markdown-section strong {
+      color: var(--ink);
+    }
+    .markdown-section a {
+      color: var(--sky-deep);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(58, 120, 188, 0.28);
+    }
+    .markdown-section a:hover {
+      color: var(--leaf);
+      border-bottom-color: var(--leaf);
+    }
+    .markdown-section table {
+      display: table;
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.4em 0;
+      font-size: 14px;
+    }
+    .markdown-section table th {
+      background: var(--sky-mist);
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .markdown-section table td,
+    .markdown-section table th {
+      border: 1px solid var(--rule);
+      padding: 8px 12px;
+    }
+    .markdown-section table tr:nth-child(2n) {
+      background: #FAF9F6;
+    }
+    .markdown-section code {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      background: var(--paper-tint);
+      color: #A84425;
+      border-radius: 4px;
+      padding: 2px 5px;
+      font-size: 0.88em;
+    }
+    .markdown-section pre > code {
+      color: inherit;
+      background: transparent;
+      padding: 0;
+    }
+    .markdown-section hr {
+      border: none;
+      border-top: 1px dashed var(--rule);
+      margin: 2em 0;
+    }
+    .app-nav {
+      color: var(--ink-2);
+      font-weight: 500;
+    }
+    .app-nav a:hover {
+      color: var(--leaf);
+    }
+    .sidebar-toggle {
+      background: rgba(250, 248, 244, 0.86);
+      border-radius: 8px;
+    }
+
+    @media (max-width: 768px) {
+      .markdown-section {
+        margin: 0;
+        border-radius: 0;
+        border: none;
+        padding: 28px 20px 64px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">正在加载 MMGO 开源教育知识库……</div>
+  <script>
+    window.$docsify = {
+      name: 'MMGO 开源教育',
+      repo: 'https://github.com/zhixinhao0-stack/mmgo-open-education',
+      coverpage: true,
+      onlyCover: false,
+      loadSidebar: true,
+      auto2top: true,
+      maxLevel: 3,
+      subMaxLevel: 2,
+      relativePath: true,
+      alias: {
+        '/.*/_sidebar.md': '/_sidebar.md'
+      },
+      search: {
+        maxAge: 86400000,
+        paths: 'auto',
+        placeholder: '搜索教案、手册、技巧、Skill……',
+        noData: '没找到匹配内容，换个关键词试试',
+        depth: 3
+      },
+      pagination: {
+        previousText: '← 上一篇',
+        nextText: '下一篇 →',
+        crossChapter: true,
+        crossChapterText: true
+      },
+      copyCode: {
+        buttonText: '复制',
+        errorText: '复制失败',
+        successText: '已复制'
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/docsify.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/search.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify-copy-code@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify-pagination@2/dist/docsify-pagination.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+interface:
+  display_name: 教师反思引导器
+  short_description: 把具体教学经历转化为分层反思与行动计划
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
