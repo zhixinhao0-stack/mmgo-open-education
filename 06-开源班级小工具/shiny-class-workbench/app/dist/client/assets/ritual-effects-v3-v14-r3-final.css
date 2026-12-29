@@ -1,0 +1,116 @@
+/* 闪光班课堂仪式特效：独立版本化资源，避免旧浏览器缓存。 */
+.weekly-selection{position:relative;isolation:isolate;overflow:hidden;box-shadow:0 1.8rem 5rem #102a4f18,0 0 0 1px #f2b71920!important}
+.weekly-selection:before{content:"";position:absolute;z-index:-1;inset:-55%;pointer-events:none;background:conic-gradient(from 210deg at 50% 55%,transparent 0 31%,#f2b71932 38%,transparent 45% 64%,#76b8f22e 71%,transparent 78%);animation:ritual-v3-rays 10s linear infinite}
+.weekly-selection__meta:after{content:"每一束光，都值得全班见证";color:#9a6c00;margin-left:auto;font-size:.78rem;font-weight:850;letter-spacing:.08em}
+.weekly-selection>.weekly-primary:not(:disabled){position:relative;overflow:hidden;outline:4px solid #f2b7191c;animation:ritual-v3-ready 1.65s ease-in-out infinite!important;background:linear-gradient(100deg,#102a4f,#174d8b,#102a4f)!important;background-size:180% 100%!important}
+.weekly-selection>.weekly-primary:not(:disabled):before{content:"✦  闪光小组已集结  ·  仪式准备完毕  ✦";display:block;color:#f7d675;margin-right:.8rem;font-size:.7rem;font-weight:900;letter-spacing:.08em}
+.weekly-selection>.weekly-primary:not(:disabled):after{content:"";position:absolute;top:-45%;bottom:-45%;left:-30%;width:20%;pointer-events:none;background:linear-gradient(90deg,transparent,#fffbd0d9,transparent);transform:skewX(-18deg);animation:ritual-v3-sweep 1.8s ease-in-out infinite}
+.group-picker button[aria-pressed=true]{transform:translateY(-3px) scale(1.025);box-shadow:0 .9rem 1.8rem #f2b71935,0 0 0 3px #f2b71925!important}
+.weekly-stage{isolation:isolate;overflow:hidden!important;box-shadow:0 2rem 5rem #102a4f2e,0 0 0 5px #f2b71915!important}
+.weekly-stage:after{content:"";position:absolute;z-index:0;inset:-45%;pointer-events:none;opacity:.34;background:repeating-conic-gradient(from -18deg at 50% 58%,#f2b71900 0 9deg,#f2b7194d 10deg 12deg,#f2b71900 13deg 25deg);animation:ritual-v3-stage-rays 14s linear infinite}
+.weekly-stage__header:after{content:"聚光已就位 · 全班一起见证";color:#9a6c00;border-left:1px solid #f2b7197a;margin-left:auto;padding-left:1rem;font-size:.74rem;font-weight:900;letter-spacing:.09em}
+.ritual-wheel{position:relative;z-index:2}
+.ritual-wheel--idle .ritual-wheel__frame{animation:ritual-v3-breathe 2.35s ease-in-out infinite}
+.ritual-wheel--spinning .ritual-wheel__frame{filter:drop-shadow(0 1.5rem 1.8rem #102a4f45) drop-shadow(0 0 2.8rem #f2b719b0)!important}
+.ritual-wheel--spinning .ritual-wheel__frame:before{content:"全班一起倒数\A  3  ·  2  ·  1"!important;white-space:pre;z-index:12;inset:10%!important;display:grid!important;place-items:center;text-align:center;color:#fff7d0;background:#102a4fe8;border:2px solid #fff9!important;border-radius:50%;font-family:var(--display);font-size:clamp(1rem,3vw,1.75rem);font-weight:900;letter-spacing:.13em;text-shadow:0 0 1.4rem #f2b719;animation:ritual-v3-countdown 1.15s cubic-bezier(.2,.8,.25,1) both!important;box-shadow:inset 0 0 5rem #76b8f255,0 0 4rem #f2b71970}
+.ritual-wheel--spinning .ritual-wheel__frame:after{content:""!important;z-index:11;inset:-8%!important;border:4px solid #f2b719d9!important;border-radius:50%;animation:ritual-v3-ring .66s ease-out infinite!important;box-shadow:0 0 2.5rem #f2b7199c,inset 0 0 2.5rem #76b8f270}
+.ritual-wheel--revealed .ritual-wheel__frame{filter:drop-shadow(0 1.5rem 1.8rem #102a4f45) drop-shadow(0 0 3.5rem #f2b719c2)!important}
+.ritual-wheel--revealed:before,.ritual-wheel--revealed:after{content:"✦";position:absolute;z-index:10;top:32%;color:#f2b719;font-size:clamp(2.5rem,6vw,5rem);text-shadow:0 0 1.5rem #fff;animation:ritual-v3-star 1.35s ease-out both;pointer-events:none}
+.ritual-wheel--revealed:before{left:1%;transform:rotate(-18deg)}
+.ritual-wheel--revealed:after{right:1%;animation-delay:.12s;transform:rotate(18deg)}
+.ritual-reveal{position:relative;overflow:hidden;border:2px solid #f2b71999!important;box-shadow:0 1rem 2.8rem #102a4f2e,0 0 0 .45rem #f2b71920!important}
+.ritual-reveal:after{content:"";position:absolute;inset:-60% -20%;pointer-events:none;background:linear-gradient(105deg,transparent 35%,#fffbd0d9 48%,transparent 61%);animation:ritual-v3-reveal-sheen 1.35s .2s ease-out both}
+html.ritual-launch-flash body:after,html.ritual-reveal-flash body:after{content:"";position:fixed;z-index:9999;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 52%,#fffbd0d9,#f2b71955 24%,transparent 70%);animation:ritual-v3-screen-flash 1.15s ease-out both}
+@keyframes ritual-v3-rays{to{transform:rotate(360deg)}}
+@keyframes ritual-v3-ready{0%,100%{transform:translateY(0);background-position:0 0;box-shadow:0 .8rem 2rem #f2b71942}50%{transform:translateY(-3px) scale(1.012);background-position:100% 0;box-shadow:0 1.2rem 3rem #f2b71970}}
+@keyframes ritual-v3-sweep{0%,22%{left:-30%;opacity:0}42%{opacity:1}72%,100%{left:115%;opacity:0}}
+@keyframes ritual-v3-stage-rays{to{transform:rotate(360deg)}}
+@keyframes ritual-v3-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+@keyframes ritual-v3-countdown{0%{opacity:0;transform:scale(.68) rotate(-5deg)}17%{opacity:1;transform:scale(1.05) rotate(0)}78%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.22)}}
+@keyframes ritual-v3-ring{0%{opacity:1;transform:scale(.91)}100%{opacity:0;transform:scale(1.18)}}
+@keyframes ritual-v3-star{0%{opacity:0;filter:blur(9px)}38%{opacity:1;filter:blur(0);font-size:clamp(4rem,9vw,7.5rem)}100%{opacity:.2;filter:blur(1px)}}
+@keyframes ritual-v3-reveal-sheen{0%{transform:translateX(-95%) rotate(8deg);opacity:0}28%{opacity:1}100%{transform:translateX(100%) rotate(8deg);opacity:0}}
+@keyframes ritual-v3-screen-flash{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
+@media(max-width:720px){.weekly-selection__meta:after,.weekly-stage__header:after{display:none}.weekly-selection>.weekly-primary:not(:disabled):before{content:"✦  仪式准备完毕  ✦"}.ritual-wheel--spinning .ritual-wheel__frame:before{font-size:.94rem;letter-spacing:.07em}}
+@media(prefers-reduced-motion:reduce){.weekly-selection:before,.weekly-selection>.weekly-primary:not(:disabled),.weekly-selection>.weekly-primary:not(:disabled):after,.weekly-stage:after,.ritual-wheel--idle .ritual-wheel__frame,.ritual-wheel--spinning .ritual-wheel__frame:before,.ritual-wheel--spinning .ritual-wheel__frame:after,.ritual-wheel--revealed:before,.ritual-wheel--revealed:after,.ritual-reveal:after,html.ritual-launch-flash body:after,html.ritual-reveal-flash body:after{animation:none!important}.ritual-wheel--spinning .ritual-wheel__frame:before{display:none!important}}
+
+/* V4：克制的聚光舞台。平时安静，只在转盘启动时集中全场视线。 */
+.weekly-selection{box-shadow:0 1.2rem 3.2rem #102a4f12,0 0 0 1px #102a4f0d!important}
+.weekly-selection:before{opacity:.07;animation:none!important}
+.weekly-selection__meta:after{color:var(--muted);font-weight:760;letter-spacing:.04em}
+.weekly-selection>.weekly-primary:not(:disabled){outline:0;animation:ritual-v4-ready 2.8s ease-in-out infinite!important;background:var(--ink)!important;box-shadow:0 .75rem 1.8rem #102a4f24!important}
+.weekly-selection>.weekly-primary:not(:disabled):before{content:"闪光小组已集结 · 准备开启";color:#f7d675;font-size:.68rem;letter-spacing:.05em}
+.weekly-selection>.weekly-primary:not(:disabled):after{opacity:.48;animation-duration:3.4s}
+.group-picker button[aria-pressed=true]{transform:translateY(-1px);box-shadow:0 .55rem 1.25rem #f2b71922,0 0 0 2px #f2b71920!important}
+.weekly-stage{transition:box-shadow .4s ease,background .4s ease,transform .4s ease}
+.weekly-stage:after{opacity:0;animation:none!important;transition:opacity .28s ease}
+.ritual-wheel--idle .ritual-wheel__frame{animation:none!important}
+.weekly-stage:has(.ritual-wheel--spinning){z-index:50;transform:translateY(-2px);background:radial-gradient(circle at 50% 58%,#fffdf8 0 15rem,#f7f1df 29rem,#e8e0cf 100%)!important;box-shadow:0 0 0 100vmax #061426c9,0 2.5rem 7rem #0208129c,0 0 5rem #f2b71959!important}
+.weekly-stage:has(.ritual-wheel--spinning):after{opacity:.88;background:conic-gradient(from 148deg at 18% -12%,transparent 0 9deg,#fff8d399 10deg 19deg,transparent 20deg 360deg),conic-gradient(from 202deg at 82% -12%,transparent 0 9deg,#dceeff99 10deg 19deg,transparent 20deg 360deg);filter:blur(8px);animation:ritual-v4-spotlight .72s cubic-bezier(.2,.8,.25,1) both!important}
+.weekly-stage:has(.ritual-wheel--spinning) .weekly-stage__header,.weekly-stage:has(.ritual-wheel--spinning) .ritual-progress{opacity:.48;transition:opacity .25s ease}
+.weekly-stage:has(.ritual-wheel--spinning) .ritual-wheel{filter:none}
+.ritual-wheel--spinning .ritual-wheel__frame{filter:drop-shadow(0 1.7rem 2rem #102a4f40) drop-shadow(0 0 2rem #f2b71970)!important}
+.ritual-wheel--spinning .ritual-wheel__frame:before{inset:18%!important;color:#fff8d6;background:#102a4f9e;border:1px solid #ffffff73!important;font-size:clamp(.9rem,2.4vw,1.35rem);letter-spacing:.08em;box-shadow:inset 0 0 3rem #76b8f22e,0 0 2rem #f2b7193d}
+.ritual-wheel--spinning .ritual-wheel__frame:after{border-width:2px!important;box-shadow:0 0 1.5rem #f2b7195c,inset 0 0 1.5rem #76b8f238}
+.ritual-wheel--revealed:before,.ritual-wheel--revealed:after{font-size:clamp(1.5rem,3vw,2.5rem);text-shadow:0 0 .8rem #fff;animation:ritual-v4-star .9s ease-out both}
+.ritual-reveal:after{opacity:.55}
+html.ritual-launch-flash body:after{display:none!important}
+html.ritual-reveal-flash body:after{background:radial-gradient(circle at 50% 52%,#fff6bf80,#f2b71924 22%,transparent 58%);animation-duration:.72s}
+@keyframes ritual-v4-ready{0%,100%{transform:translateY(0)}50%{transform:translateY(-1px);box-shadow:0 .9rem 2.1rem #102a4f2e}}
+@keyframes ritual-v4-spotlight{0%{opacity:0;transform:scale(1.12)}100%{opacity:.88;transform:scale(1)}}
+@keyframes ritual-v4-star{0%{opacity:0;transform:scale(.7)}45%{opacity:.85;transform:scale(1.15)}100%{opacity:.2;transform:scale(1)}}
+@media(max-width:720px){.weekly-stage:has(.ritual-wheel--spinning){box-shadow:0 0 0 100vmax #061426d4,0 1.8rem 4rem #0208128f,0 0 3rem #f2b7194a!important}.weekly-selection>.weekly-primary:not(:disabled):before{content:"准备开启"}}
+@media(prefers-reduced-motion:reduce){.weekly-stage:has(.ritual-wheel--spinning){transform:none}.weekly-stage:has(.ritual-wheel--spinning):after{animation:none!important}.weekly-selection>.weekly-primary:not(:disabled){animation:none!important}}
+/* 2026 荣誉仪式：4.2 秒逐拍倒数 + 5.8 秒渐缓转动 */
+.ritual-cue{min-height:3.5rem;display:grid;place-items:center;text-align:center;color:#735219;font-weight:800;letter-spacing:.14em;margin:.5rem 0 1.2rem;font-size:clamp(.9rem,2vw,1.2rem)}
+.ritual-wheel--countdown .ritual-cue{font-size:clamp(3rem,8vw,5rem);color:#ffe4a0;min-height:6rem;font-variant-numeric:tabular-nums;text-shadow:0 0 35px #ffd06b66}
+.weekly-stage:has(.ritual-wheel--countdown),.weekly-stage:has(.ritual-wheel--spinning),.weekly-stage:has(.ritual-wheel--revealed),.weekly-stage:has(.ritual-wheel--reduced){background:radial-gradient(ellipse at 50% 38%,#284563,#101f35 68%)!important;box-shadow:0 0 0 100vmax #061426ba,0 2rem 6rem #06142670!important;z-index:50;transform:none;color:#fff1cf}
+.weekly-stage:has(.ritual-wheel--countdown):after,.weekly-stage:has(.ritual-wheel--spinning):after,.weekly-stage:has(.ritual-wheel--revealed):after,.weekly-stage:has(.ritual-wheel--reduced):after{inset:-10%;opacity:.65;background:conic-gradient(from 145deg at 12% 0%,transparent 0deg,#fff2b947 12deg,#fff3c066 20deg,transparent 31deg),conic-gradient(from 185deg at 88% 0%,transparent 0deg,#c9eaff40 12deg,#fff3c05c 20deg,transparent 31deg);filter:blur(12px);animation:none!important}
+.weekly-stage:has(.ritual-wheel--countdown) .weekly-stage__header,.weekly-stage:has(.ritual-wheel--spinning) .weekly-stage__header,.weekly-stage:has(.ritual-wheel--revealed) .weekly-stage__header{opacity:1;color:#ffe4a0;position:relative;z-index:2}
+.weekly-stage:has(.ritual-wheel--countdown) .eyebrow,.weekly-stage:has(.ritual-wheel--spinning) .eyebrow,.weekly-stage:has(.ritual-wheel--revealed) .eyebrow{color:#d6bd86}
+.weekly-stage__header:after{display:none}
+.ritual-wheel--spinning .ritual-cue,.ritual-wheel--revealed .ritual-cue,.ritual-wheel--reduced .ritual-cue{color:#ffe4a0}
+.ritual-wheel--spinning .ritual-wheel__frame:before{display:none!important}
+.ritual-wheel--spinning .ritual-wheel__frame:after{animation:none!important;opacity:.55;inset:-3%!important}
+.ritual-wheel--spinning .ritual-wheel__disc{animation-duration:5.8s!important;animation-timing-function:cubic-bezier(.12,.55,.12,1)!important}
+.ritual-wheel--countdown .ritual-wheel__disc{transform:rotate(var(--wheel-stop-angle));filter:brightness(.7)}
+.ritual-wheel--countdown .ritual-wheel__frame{filter:drop-shadow(0 0 32px #ffd77b55)}
+.ritual-reveal{background:linear-gradient(125deg,#fffcf0,#f9e9bf)!important;color:#172b47!important;padding:1.5rem 2rem!important;border-radius:1.4rem}
+.ritual-reveal strong{font-size:clamp(1.8rem,4vw,3rem)!important;letter-spacing:.08em}
+.ritual-reveal p{font-size:.95rem;margin:.8rem 0;color:#705426}
+.ritual-reveal button{border:1px solid #ac874d66;background:#fff9eb;color:#614716;border-radius:2rem;padding:.55rem 1rem;cursor:pointer}
+.ritual-wheel__actions{position:relative;z-index:3}.ritual-wheel__actions button:first-child{opacity:.7}
+.ritual-sound-toggle{position:relative;z-index:3;background:#fff8e8!important;color:#594521!important;border:1px solid #d9ba77!important;padding:.6rem 1rem!important;border-radius:2rem}
+.weekly-stage:has(.ritual-wheel--countdown)>.weekly-text-action,.weekly-stage:has(.ritual-wheel--spinning)>.weekly-text-action{visibility:hidden}
+@media(prefers-reduced-motion:reduce){.ritual-wheel--spinning .ritual-wheel__disc{animation:none!important;transform:rotate(var(--wheel-stop-angle))}.weekly-stage,.ritual-reveal{transition:none!important}.ritual-wheel--revealed:before,.ritual-wheel--revealed:after{display:none}}
+@media(max-width:600px){.ritual-cue{letter-spacing:.03em}.ritual-reveal{padding:1rem!important}.ritual-wheel__actions{flex-wrap:wrap}}
+.weekly-stage{scroll-margin-top:1rem}
+.ritual-wheel__frame{width:min(48vh,420px)!important;max-width:85vw!important;margin-inline:auto!important}
+.ritual-wheel--countdown .ritual-cue{font-size:3.5rem;min-height:4rem;margin:.2rem 0}
+.ritual-cue{min-height:2rem;margin:.3rem 0 .7rem}
+.ritual-reveal{margin-top:.8rem!important;padding:.8rem 1.5rem!important}
+.ritual-reveal strong{font-size:clamp(1.6rem,3vw,2.4rem)!important}
+.ritual-reveal p{margin:.4rem 0}
+.ritual-wheel__start{max-width:250px!important}
+.weekly-stage .ritual-progress{position:relative;z-index:2}
+.weekly-stage:has(.ritual-wheel--revealed)>.weekly-text-action{color:#f1d599}
+.ritual-wheel__frame{height:min(42vh,340px)!important;width:min(42vh,340px)!important;min-height:0!important;padding:0!important}
+.weekly-stage{padding:1.3rem 2rem!important}
+.weekly-stage__header h3{color:inherit!important}
+.ritual-wheel__pointer{max-height:70px}
+.ritual-wheel__actions{margin-top:.65rem!important}
+.ritual-wheel__center{font-size:clamp(.7rem,1.5vw,1rem)!important;white-space:nowrap;letter-spacing:0!important}
+.weekly-stage .ritual-progress li[data-state=done]{background:#203c52!important;color:#ffe4a0!important;opacity:1!important}
+.weekly-stage .ritual-progress li[data-state=done] strong,.weekly-stage .ritual-progress li[data-state=done] small{color:#ffe4a0!important}
+@media(min-width:721px) and (max-height:800px){.ritual-wheel__frame{width:28vh!important;height:28vh!important}.weekly-stage .ritual-progress{margin-block:.6rem!important}.weekly-stage__header{margin-bottom:.5rem!important}.ritual-reveal{padding:.6rem 1.2rem!important}}
+/* 大转盘为舞台视觉中心；揭晓时荣誉卡移至侧边。 */
+.ritual-wheel__frame{width:min(64vh,620px,78vw)!important;height:min(64vh,620px,78vw)!important;max-width:100%!important}
+.ritual-wheel__center{font-size:clamp(1rem,2vw,1.6rem)!important}
+@media(min-width:1000px){
+.ritual-wheel--revealed,.ritual-wheel--reduced{display:grid!important;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);column-gap:1.5rem;align-items:center;width:100%}
+.ritual-wheel--revealed .ritual-cue,.ritual-wheel--reduced .ritual-cue{grid-column:1/-1}
+.ritual-wheel--revealed .ritual-wheel__frame,.ritual-wheel--reduced .ritual-wheel__frame{grid-column:1;grid-row:2/5;width:min(58vh,540px,44vw)!important;height:min(58vh,540px,44vw)!important}
+.ritual-wheel--revealed .ritual-reveal,.ritual-wheel--reduced .ritual-reveal{grid-column:2;grid-row:2;width:100%;box-sizing:border-box;align-self:end}
+.ritual-wheel--revealed .ritual-wheel__actions,.ritual-wheel--reduced .ritual-wheel__actions{grid-column:2;grid-row:3;flex-wrap:wrap;align-self:start}
+.ritual-wheel--revealed .ritual-sound-toggle,.ritual-wheel--reduced .ritual-sound-toggle{grid-column:2;grid-row:4;justify-self:center;align-self:start}
+}

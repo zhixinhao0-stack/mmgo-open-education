@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-S-ySWqyJ-v14-r3-final.js";import{i as t}from"./framework-CXnKph_e-v14-r3-final.js";import{r as n}from"./index-BGA4ty5j-v14-r3-final.js";var r=e(t(),1);function i({segmentMap:e,children:t}){let i=n();return i?(0,r.createElement)(i.Provider,{value:e},t):t}export{i as LayoutSegmentProvider};

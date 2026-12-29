@@ -1,0 +1,180 @@
+{
+  "_chatgpt-paths-CTg1u7Hw-v14-r3-final.js": {
+    "file": "assets/chatgpt-paths-CTg1u7Hw-v14-r3-final.js",
+    "name": "chatgpt-paths"
+  },
+  "_framework-CXnKph_e-v14-r3-final.js": {
+    "file": "assets/framework-CXnKph_e-v14-r3-final.js",
+    "name": "framework",
+    "imports": [
+      "_rolldown-runtime-S-ySWqyJ-v14-r3-final.js"
+    ]
+  },
+  "_local-draft-BXHOhtHf-v14-r3-final.js": {
+    "file": "assets/local-draft-BXHOhtHf-v14-r3-final.js",
+    "name": "local-draft",
+    "imports": [
+      "_rolldown-runtime-S-ySWqyJ-v14-r3-final.js",
+      "_framework-CXnKph_e-v14-r3-final.js"
+    ]
+  },
+  "_query-DXglEInB-v14-r3-final.js": {
+    "file": "assets/query-DXglEInB-v14-r3-final.js",
+    "name": "query"
+  },
+  "_rolldown-runtime-S-ySWqyJ-v14-r3-final.js": {
+    "file": "assets/rolldown-runtime-S-ySWqyJ-v14-r3-final.js",
+    "name": "rolldown-runtime"
+  },
+  "components/offline-teacher-login.tsx": {
+    "file": "assets/offline-teacher-login-LpazkwTC-v14-r3-final.js",
+    "name": "offline-teacher-login",
+    "src": "components/offline-teacher-login.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-S-ySWqyJ-v14-r3-final.js",
+      "_framework-CXnKph_e-v14-r3-final.js"
+    ]
+  },
+  "components/parent-gate.tsx": {
+    "file": "assets/parent-gate-F9LNLKKx-v14-r3-final.js",
+    "name": "parent-gate",
+    "src": "components/parent-gate.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-S-ySWqyJ-v14-r3-final.js",
+      "_chatgpt-paths-CTg1u7Hw-v14-r3-final.js",
+      "_framework-CXnKph_e-v14-r3-final.js"
+    ]
+  },
+  "components/photo-story-grid.tsx": {
+    "file": "assets/photo-story-grid-DwqdIvQw-v14-r3-final.js",
+    "name": "photo-story-grid",
+    "src": "components/photo-story-grid.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-S-ySWqyJ-v14-r3-final.js",
+      "_local-draft-BXHOhtHf-v14-r3-final.js",
+      "components/publish-controls.tsx",
+      "_framework-CXnKph_e-v14-r3-final.js"
+    ]
+  },
+  "components/praise-builder.tsx": {
+    "file": "assets/praise-builder-Cluz0Did-v14-r3-final.js",
+    "name": "praise-builder",
+    "src": "components/praise-builder.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-S-ySWqyJ-v14-r3-final.js",
+      "_local-draft-BXHOhtHf-v14-r3-final.js",
+      "_framework-CXnKph_e-v14-r3-final.js"
+    ]
+  },
+  "components/publish-controls.tsx": {
+    "file": "assets/publish-controls-tuwS5XI_-v14-r3-final.js",
+    "name": "publish-controls",
+    "src": "components/publish-controls.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-S-ySWqyJ-v14-r3-final.js",
+      "_local-draft-BXHOhtHf-v14-r3-final.js",
+      "_framework-CXnKph_e-v14-r3-final.js"
+    ]
+  },
+  "components/site-header.tsx": {
+    "file": "assets/site-header-rnE3RepU-v14-r3-final.js",
+    "name": "site-header",
+    "src": "components/site-header.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-S-ySWqyJ-v14-r3-final.js",
+      "virtual:vinext-app-browser-entry",
+      "_chatgpt-paths-CTg1u7Hw-v14-r3-final.js",
+      "_framework-CXnKph_e-v14-r3-final.js",
+      "_query-DXglEInB-v14-r3-final.js"
+    ],
+    "dynamicImports": [
+      "node_modules/.pnpm/vinext@0.0.50_@vitejs+plugi_6558342ba0b940cbd621b36b626ca262/node_modules/vinext/dist/shims/router.js"
+    ]
+  },
+  "components/teacher-administration.tsx": {
+    "file": "assets/teacher-administration-CT0WZgii-v14-r3-final.js",
+    "name": "teacher-administration",
+    "src": "components/teacher-administration.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-S-ySWqyJ-v14-r3-final.js",
+      "_framework-CXnKph_e-v14-r3-final.js"
+    ]
+  },
+  "components/teacher-bootstrap-claim.tsx": {
+    "file": "assets/teacher-bootstrap-claim-CCtrpJcM-v14-r3-final.js",
+    "name": "teacher-bootstrap-claim",
+    "src": "components/teacher-bootstrap-claim.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-S-ySWqyJ-v14-r3-final.js",
+      "_framework-CXnKph_e-v14-r3-final.js"
+    ]
+  },
+  "components/weekly-ritual.tsx": {
+    "file": "assets/weekly-ritual-ceremony-v5-v14b-r3-final.js",
+    "name": "weekly-ritual",
+    "src": "components/weekly-ritual.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-S-ySWqyJ-v14-r3-final.js",
+      "_local-draft-BXHOhtHf-v14-r3-final.js",
+      "_framework-CXnKph_e-v14-r3-final.js"
+    ]
+  },
+  "node_modules/.pnpm/vinext@0.0.50_@vitejs+plugi_6558342ba0b940cbd621b36b626ca262/node_modules/vinext/dist/shims/layout-segment-context.js": {
+    "file": "assets/layout-segment-context-DQbHm9wB-v14-r3-final.js",
+    "name": "layout-segment-context",
+    "src": "node_modules/.pnpm/vinext@0.0.50_@vitejs+plugi_6558342ba0b940cbd621b36b626ca262/node_modules/vinext/dist/shims/layout-segment-context.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-S-ySWqyJ-v14-r3-final.js",
+      "virtual:vinext-app-browser-entry",
+      "_framework-CXnKph_e-v14-r3-final.js"
+    ]
+  },
+  "node_modules/.pnpm/vinext@0.0.50_@vitejs+plugi_6558342ba0b940cbd621b36b626ca262/node_modules/vinext/dist/shims/router.js": {
+    "file": "assets/router-2CAmPXTu-v14-r3-final.js",
+    "name": "router",
+    "src": "node_modules/.pnpm/vinext@0.0.50_@vitejs+plugi_6558342ba0b940cbd621b36b626ca262/node_modules/vinext/dist/shims/router.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-S-ySWqyJ-v14-r3-final.js",
+      "virtual:vinext-app-browser-entry",
+      "_framework-CXnKph_e-v14-r3-final.js",
+      "_query-DXglEInB-v14-r3-final.js"
+    ],
+    "dynamicImports": [
+      "_framework-CXnKph_e-v14-r3-final.js"
+    ]
+  },
+  "virtual:vinext-app-browser-entry": {
+    "file": "assets/index-BGA4ty5j-v14-r3-final.js",
+    "name": "index",
+    "src": "virtual:vinext-app-browser-entry",
+    "isEntry": true,
+    "imports": [
+      "_rolldown-runtime-S-ySWqyJ-v14-r3-final.js",
+      "_framework-CXnKph_e-v14-r3-final.js"
+    ],
+    "dynamicImports": [
+      "components/photo-story-grid.tsx",
+      "components/teacher-administration.tsx",
+      "virtual:vinext-app-browser-entry",
+      "components/teacher-bootstrap-claim.tsx",
+      "components/publish-controls.tsx",
+      "components/praise-builder.tsx",
+      "components/site-header.tsx",
+      "components/weekly-ritual.tsx",
+      "components/parent-gate.tsx",
+      "node_modules/.pnpm/vinext@0.0.50_@vitejs+plugi_6558342ba0b940cbd621b36b626ca262/node_modules/vinext/dist/shims/layout-segment-context.js",
+      "components/offline-teacher-login.tsx"
+    ]
+  }
+}

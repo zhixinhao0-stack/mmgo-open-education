@@ -1,0 +1,1 @@
+ALTER TABLE `media_assets` ADD `purge_claimed_at` text;

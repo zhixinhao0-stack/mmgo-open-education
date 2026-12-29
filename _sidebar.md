@@ -112,7 +112,8 @@
   - [五上《什么比猎豹的速度更快》](05-小学语文五下AI备课与说课/其他公开课例/五上-什么比猎豹的速度更快教学设计与反思.md)
 
 - **六、开源班级小工具**
-  - [「闪光班」离线工作台说明](06-开源班级小工具/shiny-class-workbench/README.md)
+  - [「闪光班离线课堂」v1.4 说明](06-开源班级小工具/shiny-class-workbench/README.md)
   - [「战队荣耀榜」通用版说明](06-开源班级小工具/class-team-pk/README.md)
-  - [🚀 在线试玩：闪光班工作台](https://zhixinhao0-stack.github.io/mmgo-open-education/06-开源班级小工具/shiny-class-workbench/index.html)
+  - [✨ 闪光班 v1.4 介绍与下载](https://zhixinhao0-stack.github.io/mmgo-open-education/06-开源班级小工具/shiny-class-workbench/index.html)
+  - [🎡 在线彩排：v1.4 大转盘仪式](https://zhixinhao0-stack.github.io/mmgo-open-education/06-开源班级小工具/shiny-class-workbench/ritual-demo.html)
   - [🚀 在线试玩：战队荣耀榜](https://zhixinhao0-stack.github.io/mmgo-open-education/06-开源班级小工具/class-team-pk/index.html)

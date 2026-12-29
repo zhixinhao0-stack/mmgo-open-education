@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1784960473743,
+      "tag": "0000_futuristic_exiles",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1784987000000,
+      "tag": "0001_class_administration",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1784991423190,
+      "tag": "0002_absent_slyde",
+      "breakpoints": true
+    }
+  ]
+}

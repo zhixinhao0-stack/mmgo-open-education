@@ -1,0 +1,80 @@
+{
+  "_api-Bp9KbYf6.js": {
+    "file": "assets/api-Bp9KbYf6.js",
+    "name": "api",
+    "imports": [
+      "_sql-DaaGWVhd.js",
+      "_conditions-CEXB8yao.js",
+      "_headers-B8LxlDhK.js"
+    ],
+    "dynamicImports": [
+      "db/index.ts",
+      "db/schema.ts",
+      "_headers-B8LxlDhK.js",
+      "lib/worker-env.ts"
+    ]
+  },
+  "_conditions-CEXB8yao.js": {
+    "file": "assets/conditions-CEXB8yao.js",
+    "name": "conditions",
+    "imports": [
+      "_sql-DaaGWVhd.js"
+    ]
+  },
+  "_headers-B8LxlDhK.js": {
+    "file": "assets/headers-B8LxlDhK.js",
+    "name": "headers",
+    "imports": [
+      "_sql-DaaGWVhd.js"
+    ]
+  },
+  "_sql-DaaGWVhd.js": {
+    "file": "assets/sql-DaaGWVhd.js",
+    "name": "sql"
+  },
+  "db/index.ts": {
+    "file": "assets/db-D3GkmC-l.js",
+    "name": "db",
+    "src": "db/index.ts",
+    "isDynamicEntry": true,
+    "imports": [
+      "_sql-DaaGWVhd.js",
+      "db/schema.ts",
+      "_conditions-CEXB8yao.js"
+    ]
+  },
+  "db/schema.ts": {
+    "file": "assets/schema-DtXKkTKK.js",
+    "name": "schema",
+    "src": "db/schema.ts",
+    "isDynamicEntry": true,
+    "imports": [
+      "_sql-DaaGWVhd.js"
+    ]
+  },
+  "lib/worker-env.ts": {
+    "file": "assets/worker-env-Bg1oB4Kh.js",
+    "name": "worker-env",
+    "src": "lib/worker-env.ts",
+    "isDynamicEntry": true
+  },
+  "virtual:cloudflare/worker-entry": {
+    "file": "index.js",
+    "name": "index",
+    "src": "virtual:cloudflare/worker-entry",
+    "isEntry": true,
+    "imports": [
+      "_sql-DaaGWVhd.js",
+      "_api-Bp9KbYf6.js",
+      "_headers-B8LxlDhK.js"
+    ],
+    "dynamicImports": [
+      "_headers-B8LxlDhK.js",
+      "lib/worker-env.ts",
+      "virtual:cloudflare/worker-entry"
+    ],
+    "css": [
+      "assets/index-bp29pGDp-v14-r3-final.css"
+    ]
+  }
+}

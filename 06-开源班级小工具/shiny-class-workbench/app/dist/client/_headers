@@ -1,0 +1,3 @@
+# Offline classroom assets are revalidated so local upgrades appear immediately.
+/assets/*
+  Cache-Control: public, max-age=0, must-revalidate

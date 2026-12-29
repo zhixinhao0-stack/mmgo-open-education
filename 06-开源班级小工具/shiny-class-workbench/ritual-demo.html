@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>闪光班离线课堂 v1.4 · 大转盘仪式在线彩排</title>
+  <link rel="icon" href="./app/dist/client/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./app/dist/client/assets/index-C_HWOVhi-v14-r3-final.css" />
+  <link rel="stylesheet" href="./app/dist/client/assets/ritual-effects-v3-v14-r3-final.css?v=6" />
+  <link rel="stylesheet" href="./app/dist/client/assets/customer-controls-v14-r3-final.css" />
+  <style>
+    .demo-bar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 20px;
+      background: rgba(250, 248, 244, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(16, 42, 79, 0.12);
+      font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      font-size: 13.5px;
+      color: #1C2530;
+    }
+    .demo-bar a {
+      color: #235082;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(58, 120, 188, 0.28);
+      background: #fff;
+    }
+    .demo-bar a.primary {
+      background: #102A4F;
+      color: #F7D576;
+      border-color: #102A4F;
+    }
+    .demo-bar .left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .demo-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #FDF1EC;
+      color: #A84425;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .demo-eco-btn {
+      cursor: pointer;
+      font: inherit;
+      font-weight: 600;
+      color: #1C2530;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(16, 42, 79, 0.18);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <div class="left">
+      <a href="./index.html">← 返回 v1.4 介绍与下载页</a>
+      <span class="demo-badge">纯前端在线彩排</span>
+      <span>支持 1～6 组优胜抽奖、倒数、转盘与 48 条荣誉语音播报（数据仅留当前页）</span>
+    </div>
+    <div class="left">
+      <button type="button" id="ecoBtn" class="demo-eco-btn">流畅模式：开</button>
+      <a class="primary" href="https://github.com/zhixinhao0-stack/mmgo-open-education/releases/tag/v1.1.0" target="_blank" rel="noopener">下载完整免安装版 v1.4 →</a>
+    </div>
+  </div>
+  <main style="max-width:1120px;margin:24px auto;padding:0 20px 64px">
+    <h1 style="font-size:1.85rem;margin-bottom:8px;">闪光仪式 · 课堂彩排（v1.4 真实转盘）</h1>
+    <p style="color:#43505E;margin-bottom:20px;">本页直接调用 <strong>闪光班离线课堂 v1.4</strong> 的真实转盘组件与荣誉播报音频。点击下方小组即可开启 1～6 组依次抽奖；想要照片墙管理、表扬信、6 位教师密码与本地自动备份，请下载顶部 Windows 免安装完整版。</p>
+    <div id="root"></div>
+  </main>
+  <script type="module">
+    let eco = true;
+    window.__FLASH_ECO__ = true;
+    document.documentElement.classList.add('flash-eco');
+    const ecoBtn = document.getElementById('ecoBtn');
+    ecoBtn.addEventListener('click', () => {
+      if (document.querySelector('.ritual-wheel--spinning,.ritual-wheel--countdown')) {
+        ecoBtn.textContent = '请在本次揭晓后切换';
+        return;
+      }
+      eco = !eco;
+      window.__FLASH_ECO__ = eco;
+      document.documentElement.classList.toggle('flash-eco', eco);
+      ecoBtn.textContent = eco ? '流畅模式：开' : '流畅模式：关';
+    });
+
+    import { i, t } from './app/dist/client/assets/framework-CXnKph_e-v14-r3-final.js';
+    import { WeeklyRitual } from './demo-ritual-ceremony.js';
+
+    const prizes = [
+      { key: 'progress', label: '进步时刻', weight: 4 },
+      { key: 'leap', label: '飞跃时刻', weight: 3 },
+      { key: 'sharing', label: '分享时刻', weight: 2 },
+      { key: 'honor', label: '荣耀时刻', weight: 1 }
+    ];
+    let record = {
+      id: 'rehearsal',
+      weekKey: '2026-W36',
+      weekLabel: '在线彩排',
+      status: 'draft',
+      version: 1,
+      winners: ['星光组', '阳光组', '金光组'],
+      prizeResults: []
+    };
+    window.fetch = async (url, options = {}) => {
+      if (!String(url).startsWith('/api/weekly')) throw new Error('在线彩排不使用后端接口');
+      const b = JSON.parse(options.body || '{}');
+      if (b.action === 'confirm-prize') {
+        record = {
+          ...record,
+          version: record.version + 1,
+          prizeResults: [
+            ...record.prizeResults.filter((x) => x.group !== b.group),
+            { group: b.group, prize: prizes.find((p) => p.key === b.prizeKey) }
+          ]
+        };
+      } else if (Array.isArray(b.winners)) {
+        record = { ...record, version: record.version + 1, winners: b.winners, prizeResults: [] };
+      } else if (b.action === 'publish') {
+        record = { ...record, status: 'published' };
+      } else if (b.action === 'reset-prize') {
+        record = { ...record, prizeResults: record.prizeResults.filter((x) => x.group !== b.group) };
+      }
+      return new Response(
+        JSON.stringify({ record, current: record, history: [record], ranking: [] }),
+        { headers: { 'Content-Type': 'application/json' } }
+      );
+    };
+
+    const el = i().createElement(WeeklyRitual, {
+      editable: true,
+      initialWeek: { weekKey: '2026-W36', weekLabel: '在线彩排', dateLabel: '示范课堂' },
+      initialCurrent: record,
+      initialHistory: [],
+      initialRanking: []
+    });
+    const root = document.getElementById('root');
+    t().createRoot(root).render(el);
+  </script>
+</body>
+</html>

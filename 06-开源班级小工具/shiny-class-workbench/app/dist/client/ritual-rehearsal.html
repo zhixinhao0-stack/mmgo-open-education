@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>闪光仪式 · 课堂彩排</title><link rel="stylesheet" href="/assets/index-C_HWOVhi-v14-r3-final.css"><link rel="stylesheet" href="/assets/ritual-effects-v3-v14-r3-final.css?v=6"><body><main style="max-width:1100px;margin:30px auto;padding:20px"><h1>闪光仪式 · 课堂彩排</h1><p>彩排数据只保留在本页，不写入班级档案。可完整体验三组登场、声音、播报和确认。</p><div id="root"></div></main><script type="module">
+import {i,t} from '/assets/framework-CXnKph_e-v14-r3-final.js';
+import {WeeklyRitual} from '/assets/weekly-ritual-ceremony-v5-v14b-r3-final.js?v=5';
+let record={id:'rehearsal',weekKey:'2026-W36',weekLabel:'课堂彩排',status:'draft',version:1,winners:['星光组','阳光组','金光组'],prizeResults:[]};
+const prizes=[{key:'progress',label:'进步时刻',weight:4},{key:'leap',label:'飞跃时刻',weight:3},{key:'sharing',label:'分享时刻',weight:2},{key:'honor',label:'荣耀时刻',weight:1}];
+window.fetch=async(url,options={})=>{if(url!=='/api/weekly')throw Error('彩排不使用网络');const b=JSON.parse(options.body||'{}');if(b.action==='confirm-prize'){record={...record,version:record.version+1,prizeResults:[...record.prizeResults,{group:b.group,prize:prizes.find(p=>p.key===b.prizeKey)}]};}else if(b.winners){record={...record,winners:b.winners,prizeResults:[]};}else if(b.action==='publish'){record={...record,status:'published'};}return new Response(JSON.stringify({record,current:record,history:[record],ranking:[]}),{headers:{'Content-Type':'application/json'}});};
+t().hydrateRoot(document.getElementById('root'),i().createElement(WeeklyRitual,{editable:true,initialWeek:{weekKey:'2026-W36',weekLabel:'课堂彩排',dateLabel:'2026年9月6日'},initialCurrent:record,initialHistory:[],initialRanking:[]}));
+</script></body></html>
+
+

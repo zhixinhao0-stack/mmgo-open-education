@@ -21,7 +21,7 @@
 | 入口 | 地址 | 适合谁 |
 | :--- | :--- | :--- |
 | **📖 中文在线阅读站** | [zhixinhao0-stack.github.io/mmgo-open-education](https://zhixinhao0-stack.github.io/mmgo-open-education/) | **所有老师**：带目录与全文搜索，免登录直读 |
-| **✨ 「闪光班」离线工作台** | [在线直接体验 →](https://zhixinhao0-stack.github.io/mmgo-open-education/06-开源班级小工具/shiny-class-workbench/index.html) | 班主任：小组优胜评选 + 大转盘，单文件断网可用 |
+| **✨ 「闪光班离线课堂」v1.4** | [介绍下载页 →](https://zhixinhao0-stack.github.io/mmgo-open-education/06-开源班级小工具/shiny-class-workbench/index.html) / [在线试玩大转盘 →](https://zhixinhao0-stack.github.io/mmgo-open-education/06-开源班级小工具/shiny-class-workbench/ritual-demo.html) | 最终完整版：照片墙、1～6 组转盘播报、免安装断网即用 |
 | **🏆 「战队荣耀榜」通用版** | [在线直接体验 →](https://zhixinhao0-stack.github.io/mmgo-open-education/06-开源班级小工具/class-team-pk/index.html) | 语文/班主任：适配《抄完即默》听写过关与战队量化 |
 | **📦 懒人打包下载（Releases）** | [前往 Releases 下载 →](https://github.com/zhixinhao0-stack/mmgo-open-education/releases) | 想直接拿走离线 HTML 与可复用说课 PPT 模板的老师 |
 
@@ -36,7 +36,7 @@
 | **03** | **[公众号文章归档](./03-公众号文章归档/README.md)** | 「郝渝州MMGO」三大栏目精选全文（AI 与教师效率 / 文本细读与文学随笔 / 个人成长与写作复盘）+ 往期全量原文链接导航（27 篇） |
 | **04** | **[一线教师 AI 技能包](./04-一线教师AI技能包/README.md)** | 小学语文批量备课 Skill、课堂反馈话语诊断 Skill v1.0.1、教学反思提示词 Skill、段落型子弹笔记 Skill、思源三原则排版 Skill + 知识库 AI 提示词套件 |
 | **05** | **[五下整册 AI 备课与说课](./05-小学语文五下AI备课与说课/README.md)** | 统编版五年级下册 **23 课** AI 赋能教学设计 + **7 个单元说课稿** + 《草船借箭》8 分钟说课 + 《猴王出世》四步重构 + 公开课例（34 篇） |
-| **06** | **[开源班级小工具](./06-开源班级小工具/shiny-class-workbench/README.md)** | 「闪光班」离线单文件工作台 + 「战队荣耀榜」通用开源版（纯示范名单，零真实学生隐私；支持浏览器本地离线与 Cloudflare Workers + D1 云同步） |
+| **06** | **[开源班级小工具](./06-开源班级小工具/shiny-class-workbench/README.md)** | 「闪光班离线课堂」v1.4 最终版（免安装离线运行 + 在线大转盘仪式彩排）+ 「战队荣耀榜」通用开源版（纯示范名单，零真实学生隐私；支持本地离线与 Cloudflare Workers + D1 云同步） |
 
 ---
 
@@ -44,7 +44,7 @@
 
 1. **只看干货**：直接收藏上方的 [中文在线阅读站](https://zhixinhao0-stack.github.io/mmgo-open-education/)，手机电脑随时搜关键词。
 2. **用 AI 技能包**：打开 [`04-一线教师AI技能包/`](./04-一线教师AI技能包/README.md)，点开任一 `SKILL.md` 复制正文，贴给豆包、Kimi 或 DeepSeek 即可直接运行。
-3. **把小工具放进教室电脑**：下载 `06-开源班级小工具/` 里的 `index.html`，U 盘拷到教室一体机，双击打开——**断网也能跑**。
+3. **把小工具放进教室电脑**：前往 [Releases v1.1.0](https://github.com/zhixinhao0-stack/mmgo-open-education/releases/tag/v1.1.0) 下载「闪光班离线课堂 v1.4 Windows 免安装通用版」，完整解压后双击 `闪光班.exe`——**断网也能跑**；「战队荣耀榜」直接下载单个 `index.html` 即可打开。
 4. **改出自己班级的版本**：会用 Git 的同行可以直接 **Fork**，按自己班情修改教案与工具，也欢迎通过 **Pull Request** 把更好的版本分享回来！
 
 ---
